@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Website Resmi Madrasah Ibtidaiyah Kampus-C - Pendidikan Islami Berkualitas">
     <title>@yield('title', 'MI Kampus-C - Madrasah Ibtidaiyah')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-50">
@@ -13,9 +14,7 @@
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center py-4">
                 <div class="flex items-center space-x-3">
-                    <div class="w-12 h-12 bg-gradient-to-br from-green-700 to-green-900 rounded-full flex items-center justify-center ring-2 ring-gold-300/40">
-                        <span class="text-gold-200 font-bold text-xl">MI</span>
-                    </div>
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo MI Kampus-C" class="w-12 h-12 object-contain">
                     <div>
                         <h1 class="text-xl font-bold text-green-800">MI Kampus-C</h1>
                         <p class="text-xs text-gray-500">Madrasah Ibtidaiyah</p>
@@ -23,17 +22,28 @@
                 </div>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-6">
+                <div class="hidden md:flex items-center space-x-5">
                     <a href="{{ route('home') }}" class="text-gray-700 hover:text-green-600 font-medium {{ request()->routeIs('home') ? 'text-green-600' : '' }}">Beranda</a>
                     <a href="{{ route('about') }}" class="text-gray-700 hover:text-green-600 font-medium {{ request()->routeIs('about') ? 'text-green-600' : '' }}">Tentang Kami</a>
                     <a href="{{ route('visi-misi') }}" class="text-gray-700 hover:text-green-600 font-medium {{ request()->routeIs('visi-misi') ? 'text-green-600' : '' }}">Visi & Misi</a>
                     <a href="{{ route('gallery') }}" class="text-gray-700 hover:text-green-600 font-medium {{ request()->routeIs('gallery') ? 'text-green-600' : '' }}">Galeri</a>
                     <a href="{{ route('contact') }}" class="text-gray-700 hover:text-green-600 font-medium {{ request()->routeIs('contact') ? 'text-green-600' : '' }}">Kontak</a>
-                    <a href="{{ route('ppdb.index') }}" class="bg-green-800 text-white px-5 py-2 rounded-lg hover:bg-green-900 font-medium shadow-sm transition">PPDB Online</a>
+                    <a href="{{ route('ppdb.index') }}" class="bg-green-800 text-white px-4 py-2 rounded-lg hover:bg-green-900 font-medium shadow-sm transition">PPDB Online</a>
+                    @auth
+                        @if(in_array(auth()->user()->role, ['admin', 'superadmin']))
+                            <a href="/admin" class="bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 font-medium shadow-sm transition">Dashboard Admin</a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" class="border border-red-200 text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg font-medium text-sm transition cursor-pointer">
+                                Keluar
+                            </button>
+                        </form>
+                    @endauth
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button type="button" id="mobile-menu-btn" class="md:hidden p-2 text-gray-700 focus:outline-none cursor-pointer relative z-50" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" class="md:hidden p-2 text-gray-700 focus:outline-none cursor-pointer relative z-50">
                     <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -48,6 +58,17 @@
                 <a href="{{ route('gallery') }}" class="block py-2 text-gray-700 hover:text-green-600">Galeri</a>
                 <a href="{{ route('contact') }}" class="block py-2 text-gray-700 hover:text-green-600">Kontak</a>
                 <a href="{{ route('ppdb.index') }}" class="block py-2 text-green-600 font-medium">PPDB Online</a>
+                @auth
+                    @if(in_array(auth()->user()->role, ['admin', 'superadmin']))
+                        <a href="/admin" class="block py-2 text-amber-600 font-semibold">Dashboard Admin</a>
+                    @endif
+                    <form method="POST" action="{{ route('logout') }}" class="pt-2 border-t border-gray-100 mt-2">
+                        @csrf
+                        <button type="submit" class="w-full text-left py-2 text-red-600 font-medium cursor-pointer">
+                            Keluar ({{ auth()->user()->name }})
+                        </button>
+                    </form>
+                @endauth
             </div>
         </div>
     </nav>

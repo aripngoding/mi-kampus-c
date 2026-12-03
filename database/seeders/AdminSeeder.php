@@ -18,5 +18,14 @@ class AdminSeeder extends Seeder
                 'role'     => 'superadmin',
             ]
         );
+
+        User::firstOrCreate(
+            ['email' => 'user@mi-kampus-c.sch.id'],
+            [
+                'name'     => 'Pengguna Home',
+                'password' => Hash::make('password'),
+                'role'     => 'user',
+            ]
+        );
     }
 }

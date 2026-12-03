@@ -4,35 +4,26 @@
 
 @section('content')
 {{-- Hero Banner --}}
-<section class="bg-gradient-to-br from-green-900 via-green-800 to-green-600 text-white py-20 relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 30%, #d6b25c 0%, transparent 40%), radial-gradient(circle at 80% 70%, #54a682 0%, transparent 40%);"></div>
-    <div class="container mx-auto px-4 relative">
-        <div class="flex flex-col md:flex-row items-center gap-10">
-            <div class="flex-1 text-center md:text-left">
-                <span class="inline-block bg-white/20 text-white text-sm font-semibold px-4 py-1 rounded-full mb-4">Tahun Ajaran 2025/2026</span>
-                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-                    Selamat Datang di<br>
-                    <span class="text-gold-300">MI Kampus-C</span>
-                </h1>
-                <p class="text-lg text-green-100 mb-8 max-w-xl">
-                    Madrasah Ibtidaiyah dengan pendidikan Islami berkualitas, membentuk generasi cerdas, berakhlak mulia, dan berprestasi.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="{{ route('ppdb.index') }}" class="bg-gold-400 text-green-950 font-bold px-8 py-3 rounded-xl hover:bg-gold-300 transition shadow-luxury">
-                        Daftar PPDB Sekarang
-                    </a>
-                    <a href="{{ route('about') }}" class="border-2 border-white text-white font-bold px-8 py-3 rounded-xl hover:bg-white hover:text-green-700 transition">
-                        Pelajari Lebih Lanjut
-                    </a>
-                </div>
-            </div>
-            <div class="flex-1 flex justify-center">
-                <div class="w-72 h-72 bg-white/20 rounded-full flex items-center justify-center shadow-2xl">
-                    <div class="text-center flex flex-col items-center">
-                        <svg class="w-24 h-24 text-white mb-4 drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                        <p class="text-white font-bold text-xl">MI Kampus-C</p>
-                    </div>
-                </div>
+<section class="relative bg-green-950 text-white py-24 md:py-32 overflow-hidden">
+    <img src="{{ asset('images/gedung-sekolah.jpg') }}" alt="Gedung MI Kampus-C" class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-green-950/85 via-green-900/75 to-green-900/55"></div>
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-2xl text-center md:text-left">
+            <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-4 py-1 rounded-full mb-4">Tahun Ajaran 2025/2026</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-4 drop-shadow">
+                Selamat Datang di<br>
+                <span class="text-gold-300">MI Kampus-C</span>
+            </h1>
+            <p class="text-lg text-green-50 mb-8 max-w-xl drop-shadow-sm">
+                Madrasah Ibtidaiyah dengan pendidikan Islami berkualitas, membentuk generasi cerdas, berakhlak mulia, dan berprestasi.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a href="{{ route('ppdb.index') }}" class="bg-gold-400 text-green-950 font-bold px-8 py-3 rounded-xl hover:bg-gold-300 transition shadow-luxury">
+                    Daftar PPDB Sekarang
+                </a>
+                <a href="{{ route('about') }}" class="border-2 border-white bg-black/20 text-white font-bold px-8 py-3 rounded-xl hover:bg-white hover:text-green-700 transition">
+                    Pelajari Lebih Lanjut
+                </a>
             </div>
         </div>
     </div>
@@ -111,6 +102,9 @@
                 </div>
                 <h3 class="text-xl font-bold text-gray-800 mb-3">Prestasi Gemilang</h3>
                 <p class="text-gray-600 leading-relaxed">Raih berbagai prestasi akademik dan non-akademik di tingkat kota hingga nasional.</p>
+                <div class="mt-5 rounded-xl overflow-hidden shadow-sm">
+                    <img src="{{ asset('images/prestasi-gemilang.jpg') }}" alt="Prestasi Gemilang MI Kampus-C" class="w-full h-auto block">
+                </div>
             </div>
             <div class="text-center p-6 rounded-2xl border border-green-100 hover:shadow-xl hover:border-green-300 transition group bg-white">
                 <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition duration-300">
